@@ -1,134 +1,47 @@
-# DAD2627
+﻿# dida-trade · Distributed Trading with Paxos
 
-DAD 26-27 Project
+A fault-tolerant distributed trading application developed for Design and Implementation of Distributed Applications at Instituto Superior Técnico (2026/2027).
 
-This repository holds the base code required to implement the project. Students are free to improve on the following
-code.
-Students should create a copy of this repository by clicking on `Use This Template` on the project GitHub page.
+The system replicates a trading service across multiple servers using Paxos-based consensus, allowing clients to submit buy and sell orders while preserving a consistent execution history.
 
-# ⚠️ **WARNING:** ⚠️
+## Features
 
-Students must **NOT** develop their solution on a Fork of the repository.
-Forks are public and your code **WILL** be visible to other students.
+- State-machine replication and quorum-based consensus.
+- Multi-Paxos recovery and concurrent consensus instances.
+- Fast Paxos and collision recovery.
+- Causally consistent balance queries.
+- Vertical Paxos and dynamic membership.
+- State transfer across changing acceptor configurations.
+- Automated validation of concurrency, communication failures and recovery.
 
-It falls onto the students to **NOT DEVELOP ON A FORK THE PROJECT**
+## Repository guide
 
-# Requirements
+| Directory | Responsibility |
+| --- | --- |
+| `app/` | Interactive trading clients |
+| `server/` | Consensus, replicated state and request execution |
+| `console/` | Configuration and debugging console |
+| `contract/` | Protocol Buffers and gRPC interfaces |
+| `configs/` | Replica configurations and quorum definitions |
+| `core/` | Trade matching and application state |
+| `util/` | RPC response processing and collection |
+| `validation/` | Automated validation scenarios |
+| `report/` | Original technical report |
 
-The project requires the following packages (you are free to use other versions of java):
+## My Contributions
 
-- Java 22
-- Maven 3.8.4
-- Protoc 3.12
+My work focused on consensus correctness, concurrent execution and fault-tolerant reconfiguration.
 
-## Environment
+See [My Contributions](REPORT.md#7-my-contributions) for a detailed account of my individual work.
 
-The project includes a template `setup_env.sh` which students may use as basis to download all necessary packages for
-the project execution.
-The current script was designed for Linux/Ubuntu distributions on an Intel x86 environments.
-Students may extend this script for their target distribution/CPU architecture.
+## Documentation
 
-If so, it will keep all required packages in `INSTALL_DIR`, which can be activated by running
-`source INSTALL_DIR/env.sh`.
+- [Technical report](REPORT.md): architecture, algorithms and design decisions.
+- [Installation](INSTALLATION.md): setup, execution and validation.
+- [Original academic report](report/report.tex): submission report and authorship statement.
 
-# Formatting
+## Team
 
-Java sources are formatted with [google-java-format](https://github.com/google/google-java-format) via Spotless.
-Commits containing unformatted Java files are rejected by the pre-commit hook in `.githooks/`.
+Developed collaboratively by Filip Dubjak, Cátia Zharko and Joana Cardoso, building on the course's original starter code.
 
-- Enable the hook once per clone (done by `setup_env.sh`): `git config core.hooksPath .githooks`
-- Format the code: `mvn -N spotless:apply`
-- Check without changing files: `mvn -N spotless:check`
-
-# Compiling
-
-To compile the project, students must run the command
-`mvn clean install` in the root directory
-
-## ⚠️ ️**WARNING - Compilation Environment** ⚠️
-
-The project requires different `pom.xml` for the *contract* module depending on the CPU architecture/OS distribution.
-The project currently has two pre-pepared poms:
-
-- One for **ARM/M4 Mac-OS** based systems, named `arm-pom.xml`;
-- One for **Intel/Linux** based systems, named `intel-pom.xml`;
-
-Before the first compilation, copy your required contract pom and rename it to `pom.xml`.
-
-# Deployment
-
-Current implementation assumes that all modules run on the same physical machine and requires 5 active servers.
-
-The project is composed of three main components:
-
-- Servers
-- App (Clients)
-- Console
-
-## Servers
-
-The servers run the base implementation. They are executed running the following command in the *server* directory:
-
-`mvn exec:java -Dexec.args="{port} {id} {scheduler}"`
-
-Where you must fill in the following arguments:
-
-- **{port}**: Base port of all servers. **All servers should use the same port**. The Server binded port will be  *
-  *{port} + {id}**.
-- **{id}**: Sequential id of the server. Current implementation requires servers to be ID'ed starting from *0* to *N-1*
-  servers.
-- **{scheduler}**: The scheduler used for reconfiguration (use 'A' to start)
-
-## Client
-
-A client that executes transactions. It is executed by running the following command in the *app* directory:
-
-`mvn exec:java -Dexec.args="{id} {host} {port} {scheduler}"`
-
-Where you must fill in the following arguments:
-
-- **{id}**: Sequential id of the client. Current implementation requires clients to be ID'ed starting from *1*.
-- **{host}**: The host for all servers. (just use "localhost")
-- **{port}**: Base port of all servers.
-- **{scheduler}**: The scheduler used (use 'A' to start)
-
-The client module opens a terminal from where students may issue commands. The following commands are available:
-
-- `help` - Shows the full command list;
-- `exit` - Gracefully finishes the client.
-
-## Console
-
-The console client servers as a front-end to issue configuration settings to servers. It is executed by running the
-following command in the *consoleclient* directory:
-
-`mvn exec:java -Dexec.args="{host} {port} {scheduler}"`
-
-here you must fill in the following arguments:
-
-- **{host}**: The host for all servers. (just use "localhost")
-- **{port}**: Base port of all servers.
-- **{scheduler}**: The scheduler used (use 'A' to start)
-
-The console client opens a terminal from where students may issue configuration changes to servers. The following
-commands are available:
-
-- `help` - Shows the full command list;
-- `ballot ballot_number server` - Instructs a server to start ballot with number 'ballot_number';
-- `activate ballot_number server` - Allows a prepared Schedule C ballot to start proposing new requests;
-- `debug mode replica_id` - Activates debug on a given replica;
-- `exit` - Gracefully finishes the console.
-
-## Protobuffs and Utils
-
-For Schedule C (Step 5), start all seven servers and use preparation followed by
-activation for ballots 2, 3 and 4. See [the Step 5 guide](validation/step5/README.md)
-for the protocol, manual commands and automated validation.
-
-To support these modules, the project has additional directories:
-
-- *contract*, holding the required `.proto` files;
-- *util*, holding the general classes to collect RPC responses
-- *core*, holding the general classes that manage meetings
-- *configs*, holding the general classes that manage configurations
-  
+This academic prototype implements all five project stages, including dynamic membership. It is not a production trading system.
