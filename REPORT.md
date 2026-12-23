@@ -1,4 +1,4 @@
-﻿# dida-trade — Technical Report
+﻿# dida-trade - Technical Report
 
 ## 1. Context and objective
 
